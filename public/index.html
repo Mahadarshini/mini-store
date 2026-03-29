@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Store</title>
+</head>
+<body>
+  <h1>Place Order</h1>
+
+  <input id="name" placeholder="Your Name" />
+  <input id="product" placeholder="Product" />
+  <button onclick="placeOrder()">Submit</button>
+
+  <h2>Orders</h2>
+  <button onclick="loadOrders()">View Orders</button>
+  <ul id="orders"></ul>
+
+  <script>
+    async function placeOrder() {
+      const name = document.getElementById('name').value;
+      const product = document.getElementById('product').value;
+
+      await fetch('/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, product })
+      });
+
+      alert("Order placed!");
+    }
+
+    async function loadOrders() {
+      const res = await fetch('/orders');
+      const data = await res.json();
+
+      const list = document.getElementById('orders');
+      list.innerHTML = '';
+
+      data.forEach(o => {
+        const li = document.createElement('li');
+        li.innerText = `${o.name} ordered ${o.product}`;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
